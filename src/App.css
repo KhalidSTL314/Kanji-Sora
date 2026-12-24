@@ -2,3 +2,40 @@ main {
   width: 100%;
   flex: 1;
 }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.button--primary {
+  background: var(--primary);
+  color: white;
+}
+
+.button--primary:hover {
+  background: var(--text-h);
+}
+
+.button--secondary {
+  background: var(--primary-light);
+  color: var(--text-h);
+  border-color: var(--border);
+}
+
+.button--secondary:hover {
+  background: var(--code-bg);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

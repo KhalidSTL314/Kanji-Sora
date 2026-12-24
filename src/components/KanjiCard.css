@@ -1,0 +1,38 @@
+
+.kanji-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 130px;
+  min-height: 160px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kanji-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px var(--shadow);
+}
+
+.kanji-card__character {
+  font-size: 48px;
+  line-height: 1.2;
+  color: var(--text-h);
+}
+
+.kanji-card__meaning {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.kanji-card__reading {
+  font-size: 14px;
+  color: var(--text);
+}

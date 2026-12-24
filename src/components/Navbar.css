@@ -1,0 +1,117 @@
+
+.navbar {
+  width: 100%;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 10;
+}
+
+.navbar__container {
+  max-width: 1200px;
+  min-height: 76px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text-h);
+}
+
+.navbar__mascot {
+  font-size: 32px;
+}
+
+.navbar__brand-name {
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.navbar__menu-button {
+  width: 46px;
+  height: 46px;
+  padding: 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: var(--primary-light);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.navbar__menu-button:hover {
+  background: var(--primary);
+}
+
+.navbar__menu-button span {
+  width: 100%;
+  height: 2px;
+  background: var(--text-h);
+  border-radius: 2px;
+}
+
+.navbar__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 24px;
+  width: 220px;
+  padding: 10px;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
+.navbar__menu--open {
+  display: flex;
+}
+
+.navbar__link {
+  padding: 12px 14px;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.navbar__link--active {
+  background: var(--primary-light);
+  color: var(--text-h);
+  font-weight: 600;
+  border-left: 3px solid var(--primary);
+}
+
+.navbar__link:hover {
+  background: var(--primary-light);
+  color: var(--text-h);
+}
+
+@media (max-width: 600px) {
+  .navbar__container {
+    min-height: 66px;
+    padding: 0 16px;
+  }
+
+  .navbar__brand-name {
+    font-size: 19px;
+  }
+
+  .navbar__menu {
+    right: 16px;
+    left: 16px;
+    width: auto;
+  }
+}
