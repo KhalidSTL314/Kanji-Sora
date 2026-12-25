@@ -120,3 +120,9 @@ The project will be developed incrementally:
 The initial learning collection will target approximately **100 Kanji**, with the application designed to support future expansion toward 5,000 characters.
 
 The project is currently in the planning and design stage. Technology choices and architectural direction have been established, while detailed implementation decisions will be made as development progresses.
+
+## Running locally
+
+Backend (Java 21, Maven): `cd backend && mvn spring-boot:run`
+
+Frontend: `npm install && npm run dev`

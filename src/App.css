@@ -39,3 +39,23 @@ main {
   opacity: 0.5;
   cursor: not-allowed;
 }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.glyph {
+  font-size: 112px;
+  line-height: 1.2;
+  color: var(--text-h);
+}
