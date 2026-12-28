@@ -1,13 +1,20 @@
-import { Link, useParams } from 'react-router-dom'
-import { useApi, type Kanji } from '../api/kanji'
+import { Link, useLocation, useParams } from 'react-router-dom'
+import { statusLabel, useApi, type Kanji, type ReviewState } from '../api/kanji'
 
 function KanjiDetail() {
   const { id = '' } = useParams()
+  const { state } = useLocation()
   const { data, error, loading } = useApi<Kanji>(`/api/kanji/${encodeURIComponent(id)}`)
+  const all = useApi<Kanji[]>('/api/kanji').data ?? []
+  const reviews = useApi<ReviewState[]>('/api/reviews').data
+  const review = reviews?.find((r) => r.kanjiId === data?.id)
+  const index = all.findIndex((k) => k.id === data?.id)
+  const previous = index > 0 ? all[index - 1] : undefined
+  const next = index >= 0 ? all[index + 1] : undefined
 
   return (
     <>
-      <Link to="/kanji">Back to collection</Link>
+      <Link to={{ pathname: '/kanji', search: state?.search }}>Back to collection</Link>
       {loading && <p role="status">Loading Kanji…</p>}
       {error && <p role="alert">{error}</p>}
       {data && (
@@ -18,6 +25,13 @@ function KanjiDetail() {
           <p>Kunyomi: <span lang="ja">{data.kunyomi.join('、') || 'none'}</span></p>
           <p>Strokes: {data.strokes}</p>
           <p>JLPT N{data.jlpt}</p>
+          {reviews && (
+            <p>{review ? `${statusLabel[review.status]}, reviewed ${review.reviewCount} times, next review ${new Date(review.dueAt).toLocaleString()}` : 'Not studied yet'}</p>
+          )}
+          <nav className="actions" aria-label="Kanji profiles">
+            {previous && <Link to={`/kanji/${previous.id}`} state={state}>Previous: {previous.character}</Link>}
+            {next && <Link to={`/kanji/${next.id}`} state={state}>Next: {next.character}</Link>}
+          </nav>
         </>
       )}
     </>

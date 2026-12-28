@@ -7,12 +7,12 @@ q = lambda s: "'" + s.replace("'", "''") + "'"
 out = []
 for i, k in enumerate(pick, 1):
     v = d[k]
-    out.append(f"INSERT INTO kanji VALUES ({i},{q(k)},{v['strokes']},{v['jlpt_new']});")
+    out.append(f"MERGE INTO kanji VALUES ({i},{q(k)},{v['strokes']},{v['jlpt_new']});")
     for n, m in enumerate([m for m in v['meanings'] if 'Radical' not in m][:3]):
-        out.append(f"INSERT INTO kanji_meaning VALUES ({i},{n},{q(m)});")
+        out.append(f"MERGE INTO kanji_meaning VALUES ({i},{n},{q(m)});")
     for t, key in (('ON', 'readings_on'), ('KUN', 'readings_kun')):
         for n, r in enumerate(v[key][:4]):
-            out.append(f"INSERT INTO kanji_reading VALUES ({i},'{t}',{n},{q(r)});")
+            out.append(f"MERGE INTO kanji_reading VALUES ({i},'{t}',{n},{q(r)});")
 p = pathlib.Path(__file__).parent.parent / 'backend/src/main/resources/data.sql'
 p.write_text('\n'.join(out) + '\n', encoding='utf-8')
 print(len(pick))

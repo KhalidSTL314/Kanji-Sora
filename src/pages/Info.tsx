@@ -1,8 +1,16 @@
+import { statusLabel, useApi, type ReviewState } from '../api/kanji'
+
 export function Progress() {
+  const { data, error, loading } = useApi<ReviewState[]>('/api/reviews')
   return (
     <>
       <h1>My progress</h1>
-      <p>No study history yet. Progress tracking is coming soon.</p>
+      {loading && <p role="status">Loading progress…</p>}
+      {error && <p role="alert">{error}</p>}
+      {data && <p>{data.length} Kanji studied</p>}
+      {data && Object.entries(statusLabel).map(([status, label]) => (
+        <p key={status}>{label}: {data.filter((r) => r.status === status).length}</p>
+      ))}
     </>
   )
 }

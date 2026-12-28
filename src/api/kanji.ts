@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 export type Kanji = {
   id: number
@@ -10,23 +10,52 @@ export type Kanji = {
   kunyomi: string[]
 }
 
+export type Rating = 'AGAIN' | 'HARD' | 'GOOD' | 'EASY'
+
+export type ReviewState = {
+  kanjiId: number
+  status: 'LEARNING' | 'REVIEWING' | 'LEARNED'
+  intervalDays: number
+  dueAt: string
+  reviewCount: number
+}
+
+export const statusLabel = { LEARNING: 'Learning', REVIEWING: 'Reviewing', LEARNED: 'Learned' }
+
+const failure = 'Could not reach Kanji Sora. Check that the backend is running.'
+
+async function request<T>(url: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(url, init).catch(() => {
+    throw new Error(failure)
+  })
+  if (!response.ok) throw new Error(response.status === 404 ? 'Kanji not found.' : failure)
+  return response.json() as Promise<T>
+}
+
+export function submitReview(kanjiId: number, rating: Rating) {
+  return request<ReviewState>(`/api/reviews/${kanjiId}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ rating }),
+  })
+}
+
 export function useApi<T>(url: string) {
-  const [result, setResult] = useState<{ url: string; data?: T; error?: string }>()
+  const [attempt, setAttempt] = useState(0)
+  const [result, setResult] = useState<{ key: string; data?: T; error?: string }>()
+  const key = `${attempt}:${url}`
 
   useEffect(() => {
-    const controller = new AbortController()
-    fetch(url, { signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error(response.status === 404 ? 'Kanji not found.' : 'Could not load Kanji. Check that the backend is running.')
-        return response.json() as Promise<T>
-      })
-      .then((data) => setResult({ url, data }))
-      .catch((error: Error) => {
-        if (error.name !== 'AbortError') setResult({ url, error: error.message })
-      })
-    return () => controller.abort()
-  }, [url])
+    let active = true
+    request<T>(url)
+      .then((data) => active && setResult({ key, data }))
+      .catch((error: Error) => active && setResult({ key, error: error.message }))
+    return () => {
+      active = false
+    }
+  }, [url, key])
 
-  const current = result?.url === url ? result : undefined
-  return { data: current?.data, error: current?.error, loading: !current }
+  const reload = useCallback(() => setAttempt((n) => n + 1), [])
+  const current = result?.key === key ? result : undefined
+  return { data: current?.data, error: current?.error, loading: !current, reload }
 }

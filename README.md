@@ -126,3 +126,9 @@ The project is currently in the planning and design stage. Technology choices an
 Backend (Java 21, Maven): `cd backend && mvn spring-boot:run`
 
 Frontend: `npm install && npm run dev`
+
+## Tests
+
+`npm test` and `cd backend && mvn test`
+
+Review history is stored in `backend/data/` (stop the backend and delete it to reset).

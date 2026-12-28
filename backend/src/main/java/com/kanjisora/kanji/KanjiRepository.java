@@ -6,7 +6,7 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
 @Repository
-class KanjiRepository {
+public class KanjiRepository {
     private final JdbcClient jdbc;
 
     KanjiRepository(JdbcClient jdbc) {
@@ -14,12 +14,12 @@ class KanjiRepository {
     }
 
     // Per-kanji queries are acceptable for 100 rows; batch them before scaling up.
-    List<Kanji> findAll() {
+    public List<Kanji> findAll() {
         return jdbc.sql("SELECT id FROM kanji ORDER BY id").query(Integer.class).list()
                 .stream().map(id -> findById(id).orElseThrow()).toList();
     }
 
-    Optional<Kanji> findById(int id) {
+    public Optional<Kanji> findById(int id) {
         return jdbc.sql("SELECT literal, strokes, jlpt FROM kanji WHERE id = ?").param(id)
                 .query((rs, row) -> new Kanji(id, rs.getString("literal"), rs.getInt("strokes"),
                         rs.getInt("jlpt"), meanings(id), readings(id, "ON"), readings(id, "KUN")))
