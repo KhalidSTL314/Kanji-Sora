@@ -18,6 +18,7 @@ The application combines a searchable Kanji collection with an interactive learn
 
 ### 1. Kanji Collection
 - Browse Kanji through an organized, searchable grid.
+- Filter and explore characters by relevant attributes.
 - View collected and previously learned characters.
 - Track learning status and mastery.
 - Explore individual Kanji profiles.
@@ -32,7 +33,7 @@ The application combines a searchable Kanji collection with an interactive learn
 ### 3. Flashcards and Spaced Repetition
 - Interactive flashcards for testing Kanji recognition and recall.
 - Introduce new characters and schedule previously learned characters for review.
-- Use review ratings to determine future review intervals.
+- Use review ratings (Again, Hard, Good, and Easy) to determine future review intervals.
 - Reinforce long-term retention through scheduled practice.
 
 ### 4. Learning Progress
@@ -43,6 +44,7 @@ The application combines a searchable Kanji collection with an interactive learn
 - Provide statistics to help users understand their progress.
 
 ### 5. Takumi — Learning Companion
+
 Takumi is Kanji Sora's friendly mascot and interactive learning companion.
 
 Takumi is envisioned as a cheerful, light-grey cat who welcomes users and helps make the learning experience more engaging.
@@ -63,12 +65,12 @@ Planned interactions include:
 
 Kanji Sora is designed as a responsive web application with mobile-first considerations.
 
-The initial design includes six primary application pages:
+The application currently includes six primary pages:
 
 1. **Home:** Takumi's greeting, daily practice, and learning overview.
-2. **Library:** Searchable Kanji collection and learning status.
-3. **Individual Kanji:** Detailed character information and practical examples.
-4. **Review:** Interactive flashcard testing and spaced repetition.
+2. **Library:** Searchable Kanji collection.
+3. **Individual Kanji:** Detailed character information.
+4. **Review:** Flashcard practice and spaced repetition.
 5. **Progress:** Learning statistics, streaks, and mastery tracking.
 6. **About:** Application introduction and learning philosophy.
 
@@ -78,18 +80,22 @@ The initial design includes six primary application pages:
 |---|---|
 | Frontend Language | TypeScript |
 | Frontend Framework | React |
+| Build Tool | Vite |
+| Routing | React Router |
 | Backend Language | Java |
-| Backend Framework | Spring MVC |
+| Backend Framework | Spring Boot / Spring MVC |
+| Data Access | Spring JdbcClient |
+| Initial Database | H2 |
 | Architecture | Modular Monolith |
-| UI Testing | Playwright |
+| UI Testing | Playwright (planned) |
 
 ## Architecture
 
-Kanji Sora will follow a **Modular Monolith** architecture.
+Kanji Sora follows a **Modular Monolith** architectural direction.
 
-The application will be organized around individual features and functional modules, keeping responsibilities separated while maintaining a single deployable application.
+The application is organized around individual features and functional modules, keeping responsibilities separated while maintaining a single deployable application.
 
-Initial module boundaries will be based on application functionality, including:
+Planned module boundaries include:
 
 - Kanji Collection
 - Kanji Profiles
@@ -101,34 +107,180 @@ Initial module boundaries will be based on application functionality, including:
 
 Modules should maintain narrow public interfaces and limit unnecessary dependencies on other modules.
 
-Cross-cutting concerns, including authentication and authorization, error handling, logging, metrics, tracing, data access, and dependency injection, remain open for further architectural decisions.
+Cross-cutting concerns, including authentication and authorization, error handling, logging, metrics, tracing, and dependency wiring, will be addressed as the architecture develops.
 
-## Development Roadmap
+## Development Progress
 
-The project will be developed incrementally:
+### Phase 1 — Planning and Design
+**Status: Complete**
 
-- **Phase 1 — Planning and Design:** Establish project identity, requirements, user experience, wireframes, and architectural direction.
-- **Phase 2 — Application Foundation:** Establish the React application, backend structure, and initial Kanji data.
-- **Phase 3 — Kanji Collection:** Implement searchable Kanji collections and individual character profiles.
-- **Phase 4 — Flashcards and SRS:** Develop the interactive review system and scheduling logic.
-- **Phase 5 — User Progress:** Implement learning statistics, mastery tracking, and study history.
-- **Phase 6 — Additional Features:** Introduce Takumi interactions, notifications, audio readings, and further learning features.
-- **Phase 7 — Production Readiness:** Focus on security, testing, performance, deployment, and application reliability.
+- Established the Kanji Sora identity, goals, and application concept.
+- Defined the core features and initial product requirements.
+- Established the visual direction, design system, and application layout.
+- Created initial wireframes for the six primary application pages.
+- Selected the frontend and backend technologies.
+- Established the initial modular monolith architectural direction.
+
+### Phase 2 — Application Foundation
+**Status: Complete**
+
+**Frontend**
+- Created the React and TypeScript application using Vite.
+- Established the project folder structure.
+- Implemented the initial design system and CSS variables.
+- Built the application shell, navigation, and reusable components.
+- Configured React Router and the primary application routes.
+- Created the initial Kanji collection and individual character pages.
+
+**Backend**
+- Created the Java Spring Boot application.
+- Established the initial backend package structure.
+- Implemented the Kanji data model and repository.
+- Created the database schema and initial SQL dataset.
+- Implemented REST endpoints for retrieving all Kanji and individual characters.
+- Loaded an initial dataset of 100 Kanji into H2.
+
+**Frontend and Backend Integration**
+- Implemented the frontend API integration.
+- Configured Vite to proxy `/api` requests to the backend.
+- Connected the Kanji collection to the backend.
+- Connected individual Kanji profiles to the backend.
+- Verified that the backend returns the 100 Kanji records.
+- Manually tested the collection and individual character pages.
+
+### Phase 3 — Kanji Collection and Flashcard Engine
+**Status: Planned**
+
+**Kanji Collection**
+- Improve searchable Kanji collection functionality.
+- Implement filtering options, including JLPT levels.
+- Refine the responsive collection layout and card presentation.
+- Complete individual Kanji profiles using available character data.
+- Verify collection-to-profile navigation and error handling.
+
+**Flashcard Engine**
+- Define the flashcard structure and learning information displayed.
+- Build the interactive flashcard interface.
+- Implement answer reveal functionality.
+- Add Again, Hard, Good, and Easy review ratings.
+- Design and implement the initial review scheduling algorithm.
+- Create database structures for review history, learning status, and due dates.
+- Implement backend endpoints for retrieving new and due Kanji and submitting review results.
+- Connect the frontend review interface to the backend.
+- Track previously studied characters.
+- Implement the complete review session flow.
+
+**Integration and Verification**
+- Connect learning status to the Kanji collection.
+- Verify that review ratings produce the expected scheduling intervals.
+- Verify that review history persists across application restarts.
+- Test frontend, backend, and end-to-end review functionality.
+
+### Phase 4 — User Progress
+**Status: Planned**
+
+- Implement learning statistics and study history.
+- Track daily study activity and streaks.
+- Display review performance and mastery.
+- Build progress dashboards and visualizations.
+
+### Phase 5 — Additional Features
+**Status: Planned**
+
+- Introduce Takumi interactions.
+- Implement optional study reminders and notifications.
+- Add audio readings and pronunciation support.
+- Expand vocabulary, example sentences, and practical expressions.
+- Expand the Kanji collection.
+
+### Phase 6 — Production Readiness
+**Status: Planned**
+
+- Implement authentication and authorization where required.
+- Establish application-wide error handling and logging.
+- Expand automated testing with Playwright and backend tests.
+- Evaluate database and deployment requirements.
+- Improve security, performance, and reliability.
+- Prepare the application for deployment.
 
 ## Initial Project Scope
 
-The initial learning collection will target approximately **100 Kanji**, with the application designed to support future expansion toward 5,000 characters.
+The initial learning collection contains **100 Kanji**, with the application designed to support future expansion toward approximately 5,000 characters.
 
-The project is currently in the planning and design stage. Technology choices and architectural direction have been established, while detailed implementation decisions will be made as development progresses.
+The current backend uses an in-memory H2 database initialized from SQL scripts. This is sufficient for the initial dataset and development, but persistent storage will be needed for review history and user progress.
 
-## Running locally
+The initial implementation focuses on a functional single-user learning experience. Authentication and multi-user support are deferred until their requirements are established.
 
-Backend (Java 21, Maven): `cd backend && mvn spring-boot:run`
+## Running Locally
 
-Frontend: `npm install && npm run dev`
+### Prerequisites
 
-## Tests
+- Java and Maven
+- Node.js and npm
 
-`npm test` and `cd backend && mvn test`
+### 1. Start the Backend
 
-Review history is stored in `backend/data/` (stop the backend and delete it to reset).
+Open a terminal:
+
+```bash
+cd backend
+mvn spring-boot:run
+```
+
+The backend runs at:
+
+```text
+http://localhost:8080
+```
+
+The Kanji API is available at:
+
+```text
+http://localhost:8080/api/kanji
+```
+
+### 2. Start the Frontend
+
+Open a second terminal from the project root:
+
+```bash
+npm install
+npm run dev
+```
+
+The frontend runs at:
+
+```text
+http://localhost:5173
+```
+
+Vite proxies frontend `/api` requests to the backend running on port `8080`.
+
+Both applications must be running for the integrated Kanji collection and character profiles to retrieve backend data.
+
+## Project Structure
+
+```text
+kanji-sora/
+├── backend/
+│   └── src/
+│       └── main/
+│           ├── java/
+│           │   └── com/kanjisora/
+│           └── resources/
+│               ├── application.properties
+│               ├── schema.sql
+│               └── data.sql
+├── public/
+├── scripts/
+├── src/
+│   ├── api/
+│   ├── components/
+│   ├── pages/
+│   ├── App.tsx
+│   └── index.css
+├── package.json
+└── vite.config.ts
+```
+
+The project structure will evolve as additional features and backend modules are implemented.
