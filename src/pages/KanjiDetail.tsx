@@ -28,6 +28,19 @@ function KanjiDetail() {
           {reviews && (
             <p>{review ? `${statusLabel[review.status]}, reviewed ${review.reviewCount} times, next review ${new Date(review.dueAt).toLocaleString()}` : 'Not studied yet'}</p>
           )}
+          {data.words.length > 0 && (
+            <section>
+              <h2>Example words and sentences</h2>
+              {data.words.map((w) => (
+                <article key={w.word}>
+                  <h3><span lang="ja">{w.word}（{w.reading}）</span></h3>
+                  <p>{w.meaning}</p>
+                  <p lang="ja">{w.sentenceJa}</p>
+                  <p>{w.sentenceEn}</p>
+                </article>
+              ))}
+            </section>
+          )}
           <nav className="actions" aria-label="Kanji profiles">
             {previous && <Link to={`/kanji/${previous.id}`} state={state}>Previous: {previous.character}</Link>}
             {next && <Link to={`/kanji/${next.id}`} state={state}>Next: {next.character}</Link>}

@@ -33,3 +33,13 @@ CREATE TABLE IF NOT EXISTS review_history (
   interval_days INT NOT NULL,
   due_at TIMESTAMP WITH TIME ZONE NOT NULL
 );
+CREATE TABLE IF NOT EXISTS kanji_word (
+  kanji_id INT NOT NULL REFERENCES kanji(id),
+  position INT NOT NULL,
+  word VARCHAR(40) NOT NULL,
+  reading VARCHAR(60) NOT NULL,
+  meaning VARCHAR(300) NOT NULL,
+  sentence_ja VARCHAR(300) NOT NULL,
+  sentence_en VARCHAR(500) NOT NULL,
+  PRIMARY KEY (kanji_id, position)
+);

@@ -22,8 +22,16 @@ public class KanjiRepository {
     public Optional<Kanji> findById(int id) {
         return jdbc.sql("SELECT literal, strokes, jlpt FROM kanji WHERE id = ?").param(id)
                 .query((rs, row) -> new Kanji(id, rs.getString("literal"), rs.getInt("strokes"),
-                        rs.getInt("jlpt"), meanings(id), readings(id, "ON"), readings(id, "KUN")))
+                        rs.getInt("jlpt"), meanings(id), readings(id, "ON"), readings(id, "KUN"), words(id)))
                 .optional();
+    }
+
+    private List<Kanji.Word> words(int id) {
+        return jdbc.sql("SELECT word, reading, meaning, sentence_ja, sentence_en FROM kanji_word WHERE kanji_id = ? ORDER BY position")
+                .param(id)
+                .query((rs, row) -> new Kanji.Word(rs.getString("word"), rs.getString("reading"),
+                        rs.getString("meaning"), rs.getString("sentence_ja"), rs.getString("sentence_en")))
+                .list();
     }
 
     private List<String> meanings(int id) {

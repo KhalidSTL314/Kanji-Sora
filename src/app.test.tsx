@@ -2,8 +2,8 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 import App from './App'
 
-const day = { id: 1, character: '日', strokes: 4, jlpt: 5, meanings: ['Day'], onyomi: ['にち'], kunyomi: ['ひ'] }
-const meet = { id: 2, character: '会', strokes: 6, jlpt: 4, meanings: ['Meet'], onyomi: ['かい'], kunyomi: ['あ.う'] }
+const day = { id: 1, character: '日', strokes: 4, jlpt: 5, meanings: ['Day'], onyomi: ['にち'], kunyomi: ['ひ'], words: [{ word: '日本', reading: 'にほん', meaning: 'Japan', sentenceJa: '日本です。', sentenceEn: 'It is Japan.' }] }
+const meet = { id: 2, character: '会', strokes: 6, jlpt: 4, meanings: ['Meet'], onyomi: ['かい'], kunyomi: ['あ.う'], words: [] }
 const reply = (body: unknown, status = 200) => Promise.resolve(new Response(JSON.stringify(body), { status }))
 const api = (url: string, init?: RequestInit) => {
   if (init?.method === 'POST') return reply({})
@@ -41,6 +41,7 @@ test('opens a profile and returns with filters kept', async () => {
   open('/kanji?jlpt=5')
   fireEvent.click(await screen.findByRole('button', { name: /日/ }))
   await screen.findByRole('heading', { name: 'Day' })
+  screen.getByText('It is Japan.')
   fireEvent.click(screen.getByRole('link', { name: 'Back to collection' }))
   expect(window.location.search).toBe('?jlpt=5')
 })

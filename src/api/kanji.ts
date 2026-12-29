@@ -8,6 +8,15 @@ export type Kanji = {
   meanings: string[]
   onyomi: string[]
   kunyomi: string[]
+  words: Word[]
+}
+
+export type Word = {
+  word: string
+  reading: string
+  meaning: string
+  sentenceJa: string
+  sentenceEn: string
 }
 
 export type Rating = 'AGAIN' | 'HARD' | 'GOOD' | 'EASY'
