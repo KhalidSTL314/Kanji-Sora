@@ -59,3 +59,14 @@ main {
   line-height: 1.2;
   color: var(--text-h);
 }
+
+.bar {
+  display: block;
+  margin: 12px 0;
+}
+
+.bar progress {
+  display: block;
+  width: 100%;
+  accent-color: var(--primary);
+}

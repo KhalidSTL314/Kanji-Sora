@@ -21,9 +21,13 @@ class PersistenceTest {
     void historySurvivesRestart() {
         try (var app = start()) {
             app.getBean(ReviewController.class).submit(1, new ReviewController.Submission(Rating.EASY));
+            app.getBean(StatsController.class).setGoal(new StatsController.Goal(25));
         }
         try (var app = start()) {
             assertEquals(4, app.getBean(ReviewController.class).states().get(0).intervalDays());
+            var stats = app.getBean(StatsController.class).stats("UTC");
+            assertEquals(1, stats.activity().totalReviews());
+            assertEquals(25, stats.dailyGoal());
         }
     }
 }

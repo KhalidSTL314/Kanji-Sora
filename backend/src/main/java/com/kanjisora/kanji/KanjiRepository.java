@@ -19,6 +19,10 @@ public class KanjiRepository {
                 .stream().map(id -> findById(id).orElseThrow()).toList();
     }
 
+    public int count() {
+        return jdbc.sql("SELECT COUNT(*) FROM kanji").query(Integer.class).single();
+    }
+
     public Optional<Kanji> findById(int id) {
         return jdbc.sql("SELECT literal, strokes, jlpt FROM kanji WHERE id = ?").param(id)
                 .query((rs, row) -> new Kanji(id, rs.getString("literal"), rs.getInt("strokes"),

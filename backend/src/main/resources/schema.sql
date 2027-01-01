@@ -43,3 +43,8 @@ CREATE TABLE IF NOT EXISTS kanji_word (
   sentence_en VARCHAR(500) NOT NULL,
   PRIMARY KEY (kanji_id, position)
 );
+CREATE INDEX IF NOT EXISTS review_history_reviewed_at ON review_history (reviewed_at);
+CREATE TABLE IF NOT EXISTS study_goal (
+  id INT PRIMARY KEY,
+  daily_goal INT NOT NULL CHECK (daily_goal BETWEEN 1 AND 100)
+);

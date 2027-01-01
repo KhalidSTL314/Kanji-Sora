@@ -27,6 +27,22 @@ class ReviewRepository {
         return jdbc.sql(SELECT + " WHERE kanji_id = ?").param(kanjiId).query(ReviewRepository::map).optional();
     }
 
+    /** Every recorded rating, oldest first. */
+    List<ReviewEvent> history() {
+        return jdbc.sql("SELECT kanji_id, rating, reviewed_at, interval_days FROM review_history ORDER BY reviewed_at, id")
+                .query((rs, row) -> new ReviewEvent(rs.getInt("kanji_id"), Rating.valueOf(rs.getString("rating")),
+                        rs.getObject("reviewed_at", OffsetDateTime.class).toInstant(), rs.getInt("interval_days")))
+                .list();
+    }
+
+    int dailyGoal() {
+        return jdbc.sql("SELECT daily_goal FROM study_goal WHERE id = 1").query(Integer.class).optional().orElse(10);
+    }
+
+    void saveDailyGoal(int goal) {
+        jdbc.sql("MERGE INTO study_goal (id, daily_goal) VALUES (1, ?)").param(goal).update();
+    }
+
     void save(ReviewState s, Rating rating, Instant now) {
         OffsetDateTime at = now.atOffset(ZoneOffset.UTC);
         OffsetDateTime due = s.dueAt().atOffset(ZoneOffset.UTC);

@@ -284,3 +284,7 @@ kanji-sora/
 ```
 
 The project structure will evolve as additional features and backend modules are implemented.
+
+## Progress statistics
+
+Calculated from `review_history`, by calendar day in the browser time zone. A streak counts consecutive days with at least one review. The daily goal counts different Kanji reviewed today (default 10). Learned means a review interval of 21 days or more.

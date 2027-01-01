@@ -6,7 +6,8 @@ import Home from './pages/Home'
 import Library from './pages/Library'
 import KanjiDetail from './pages/KanjiDetail'
 import Review from './pages/Review'
-import { About, NotFound, Progress } from './pages/Info'
+import { About, NotFound } from './pages/Info'
+import Progress from './pages/Progress'
 
 function App() {
   return (

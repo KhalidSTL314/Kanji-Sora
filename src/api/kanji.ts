@@ -49,6 +49,30 @@ export function submitReview(kanjiId: number, rating: Rating) {
   })
 }
 
+export type Day = { date: string; reviews: number; kanji: number }
+
+export type Stats = {
+  activity: {
+    totalReviews: number
+    today: Day
+    days: Day[]
+    ratings: Record<Rating, number>
+    currentStreak: number
+    longestStreak: number
+  }
+  dailyGoal: number
+  mastery: Record<'NEW' | ReviewState['status'], number>
+  totalKanji: number
+}
+
+export function saveDailyGoal(dailyGoal: number) {
+  return request<{ dailyGoal: number }>('/api/stats/goal', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ dailyGoal }),
+  })
+}
+
 export function useApi<T>(url: string) {
   const [attempt, setAttempt] = useState(0)
   const [result, setResult] = useState<{ key: string; data?: T; error?: string }>()

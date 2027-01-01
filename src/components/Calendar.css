@@ -1,0 +1,24 @@
+.calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendar__day {
+  display: flex;
+  flex-direction: column;
+  min-height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.calendar__day--active {
+  background: var(--primary-light);
+  border-color: var(--primary);
+  color: var(--text-h);
+}
+
+.calendar__day--today {
+  outline: 2px solid var(--accent);
+}
