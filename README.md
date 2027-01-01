@@ -149,40 +149,42 @@ Cross-cutting concerns, including authentication and authorization, error handli
 - Manually tested the collection and individual character pages.
 
 ### Phase 3 — Kanji Collection and Flashcard Engine
-**Status: Planned**
+**Status: Complete**
 
 **Kanji Collection**
-- Improve searchable Kanji collection functionality.
-- Implement filtering options, including JLPT levels.
-- Refine the responsive collection layout and card presentation.
-- Complete individual Kanji profiles using available character data.
-- Verify collection-to-profile navigation and error handling.
+- Implemented a searchable Kanji collection.
+- Added JLPT filtering.
+- Connected individual Kanji profiles to the collection.
+- Displayed character meanings, readings, stroke counts, and JLPT levels.
+- Integrated learning status and review information.
 
 **Flashcard Engine**
-- Define the flashcard structure and learning information displayed.
-- Build the interactive flashcard interface.
-- Implement answer reveal functionality.
-- Add Again, Hard, Good, and Easy review ratings.
-- Design and implement the initial review scheduling algorithm.
-- Create database structures for review history, learning status, and due dates.
-- Implement backend endpoints for retrieving new and due Kanji and submitting review results.
-- Connect the frontend review interface to the backend.
-- Track previously studied characters.
-- Implement the complete review session flow.
+- Implemented interactive flashcard review.
+- Added answer reveal functionality.
+- Implemented Again, Hard, Good, and Easy review ratings.
+- Integrated spaced repetition scheduling.
+- Implemented persistent review states and due dates.
+- Connected review functionality to the backend.
 
 **Integration and Verification**
-- Connect learning status to the Kanji collection.
-- Verify that review ratings produce the expected scheduling intervals.
-- Verify that review history persists across application restarts.
-- Test frontend, backend, and end-to-end review functionality.
+- Verified collection search and filtering.
+- Tested Kanji profile navigation.
+- Verified review scheduling and rating intervals.
+- Confirmed review states persist across application restarts.
+- Verified frontend and backend integration.
 
-### Phase 4 — User Progress
-**Status: Planned**
+### Phase 4 — Learning Progress and Analytics
+**Status: Complete**
 
-- Implement learning statistics and study history.
-- Track daily study activity and streaks.
-- Display review performance and mastery.
-- Build progress dashboards and visualizations.
+- Implemented persistent review history.
+- Recorded review ratings, timestamps, and scheduling information.
+- Implemented learning statistics and study history.
+- Added daily study activity and calendar visualization.
+- Implemented current and longest study streaks.
+- Added configurable daily study goals and progress tracking.
+- Displayed review performance and rating distribution.
+- Implemented Kanji mastery tracking and collection completion statistics.
+- Integrated learning statistics and visualizations into the Progress dashboard.
 
 ### Phase 5 — Additional Features
 **Status: Planned**
